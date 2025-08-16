@@ -1,0 +1,30 @@
+<div *ngIf="product" class="review-container">
+  <h2>Додати відгук для <span class="product-name">{{ product.name }}</span></h2>
+
+  <!-- Поле для відгуку -->
+  <textarea
+    [(ngModel)]="reviewText"
+    placeholder="Ваш відгук..."
+    class="review-textarea"
+  ></textarea>
+
+  <!-- Рейтинг з зірочками -->
+  <div class="rating-stars">
+    <span
+      *ngFor="let star of [1,2,3,4,5]"
+      (click)="rating = star"
+      [class.filled]="star <= rating"
+    >
+      ★
+    </span>
+  </div>
+
+  <!-- Кнопка відправки -->
+  <button (click)="addReview()" class="submit-button">
+    Додати відгук
+  </button>
+
+  <!-- Повідомлення -->
+  <p *ngIf="successMessage" class="success-message">{{ successMessage }}</p>
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+</div>

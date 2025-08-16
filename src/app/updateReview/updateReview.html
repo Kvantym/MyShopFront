@@ -1,0 +1,49 @@
+<!-- updateReview.html -->
+<div class="update-review-container" *ngIf="dataLoaded; else loading">
+  <h2>Редагування відгуку</h2>
+
+  <form [formGroup]="reviewForm" class="review-form">
+    <label for="reviewText">Відгук:</label>
+    <textarea
+      id="reviewText"
+      formControlName="reviewText"
+      placeholder="Ваш відгук"
+      rows="5"
+    ></textarea>
+
+    <label>Рейтинг:</label>
+    <div class="star-rating">
+      <ng-container *ngFor="let star of [1,2,3,4,5]">
+        <span
+          class="star"
+          [class.filled]="star <= reviewForm.value.rating"
+          (click)="setRating(star)"
+        >
+          &#9733;
+        </span>
+      </ng-container>
+    </div>
+
+  <div class="buttons">
+  <button
+    type="button"
+    (click)="updateReview()"
+    [disabled]="reviewForm.invalid"
+  >
+    Зберегти зміни
+  </button>
+
+  <button type="button" (click)="cancel()">Скасувати</button>
+</div>
+
+
+  </form>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Завантаження відгуку...</p>
+</ng-template>

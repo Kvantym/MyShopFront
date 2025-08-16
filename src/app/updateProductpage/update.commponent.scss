@@ -1,0 +1,81 @@
+/* Загальний контейнер форми */
+.product-form {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 30px 35px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Заголовок */
+.form-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+/* Стилі для всіх label */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Вхідні поля */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  border: 1.8px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Підсвічування полів при фокусі */
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #007acc;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 122, 204, 0.3);
+}
+
+/* Кнопка відправки */
+.btn-submit {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  background-color: #007acc;
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #005fa3;
+}
+
+.btn-submit:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* Можна додати плавний перехід для кнопки */
+.btn-submit,
+input[type="text"],
+input[type="number"] {
+  transition: all 0.25s ease-in-out;
+}

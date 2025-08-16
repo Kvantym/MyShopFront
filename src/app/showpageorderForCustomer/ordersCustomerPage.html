@@ -1,0 +1,39 @@
+<div class="orders-container" *ngIf="orders?.length; else noOrders">
+  <div class="order-card" *ngFor="let order of orders">
+    <h3>Замовлення: {{ order.orderId }}</h3>
+    <p>Статус: {{ statusMap[order.status] }}</p>
+    <p>Загальна сума: {{ order.totalPrice }} грн</p>
+
+    <table class="order-items-table">
+      <thead>
+        <tr>
+          <th>Назва продукту</th>
+          <th>Ціна за одиницю</th>
+          <th>Кількість</th>
+          <th>Сума</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of order.items">
+          <td>{{ item.productName }}</td>
+          <td>{{ item.unitPrice }} грн</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.totalPrice }} грн</td>
+        </tr>
+      </tbody>
+          <button
+      *ngIf="order.status !== 3"
+      (click)="CancelOrderStatus(order.orderId)"
+      class="cancel-btn">
+      Скасувати замовлення
+    </button>
+    </table>
+
+
+
+  </div>
+</div>
+
+<ng-template #noOrders>
+  <p>Замовлень не знайдено.</p>
+</ng-template>

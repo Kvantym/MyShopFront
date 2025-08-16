@@ -1,0 +1,10 @@
+<h2>Оновити магазин</h2>
+<form [formGroup]="shopForm" (ngSubmit)="updateShop()">
+  <label for="name">Назва магазину:</label>
+  <input id="name" formControlName="name" type="text" />
+
+  <label for="description">Опис:</label>
+  <input id="description" formControlName="description" type="text" />
+
+  <button type="submit" [disabled]="shopForm.invalid"(click)="updateShop()">Оновити</button>
+</form>

@@ -1,0 +1,153 @@
+/* product.component.scss або product.component.css */
+.product-container {
+  width: 90%; /* 90% ширини екрану */
+  max-width: 90%;
+  margin: 20px auto; /* центр по горизонталі */
+  padding: 20px;
+  background-color: #fefefe;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+.product-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.product-details {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+
+  .product-description {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .product-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+
+      strong {
+        color: #222;
+      }
+    }
+  }
+}
+
+.back-button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-right: 12px;
+  margin-top: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* центрує кнопки */
+  gap: 12px; /* відстань між кнопками */
+  margin-top: 20px;
+}
+
+
+.no-data-message {
+  max-width: 480px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  background-color: #ffebeb;
+  border: 1px solid #e74c3c;
+  border-radius: 10px;
+  color: #c0392b;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+
+.review-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #f9f9f9;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.review-rating span {
+  font-size: 18px;
+  margin-left: 2px;
+}
+
+.gold-star {
+  color: #ff9800;
+}
+
+.gray-star {
+  color: #ccc;
+}
+
+.review-text {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #777;
+}
+.review-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.review-actions button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.review-actions button:first-child {
+  background-color: #2196f3;
+  color: white;
+}
+
+.review-actions button:last-child {
+  background-color: #f44336;
+  color: white;
+}

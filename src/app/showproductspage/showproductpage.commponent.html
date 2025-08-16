@@ -1,0 +1,28 @@
+<div class="loading" *ngIf="isLoading">
+  <span class="spinner"></span> Завантаження...
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+</div>
+
+<ul class="product-list" *ngIf="ProductsList.length > 0">
+  <li class="product-item" *ngFor="let product of ProductsList">
+    <div class="product-info">
+      <div class="product-name">{{ product.name }}</div>
+      <div class="product-price">{{ product.price | number:'1.2-2' }} ₴</div>
+    </div>
+    <div class="product-actions">
+      <button class="btn btn-delete" (click)="deleteProduct(product.id)">Видалити</button>
+      <button class="btn btn-edit" (click)="updateProduct(product.id)">Редагувати</button>
+    </div>
+  </li>
+</ul>
+
+<div class="no-products" *ngIf="ProductsList.length === 0 && !isLoading && !errorMessage">
+  <i class="icon-empty">📦</i> Продуктів не знайдено
+</div>

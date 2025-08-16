@@ -1,0 +1,52 @@
+<!-- product.component.html -->
+<div *ngIf="product; else noData" class="product-container">
+  <h1 class="product-title">{{ product.name }}</h1>
+
+  <div class="product-details">
+    <p class="product-description">{{ product.description }}</p>
+
+    <ul class="product-info-list">
+      <li><strong>Категорія:</strong> {{ product.category }}</li>
+      <li><strong>Ціна:</strong> {{ product.price | number:'1.2-2' }} ₴</li>
+      <li><strong>Кількість:</strong> {{ product.quantity }}</li>
+      <li *ngIf="product.shopName"><strong>Магазин:</strong> {{ product.shopName }}</li>
+    </ul>
+  </div>
+
+  <div class="buttons-container">
+    <button class="back-button" (click)="AddToCart(product.id)">Додати до кошику</button>
+    <button class="back-button" (click)="goToAddReview()">Додати відгук</button>
+  </div>
+</div>
+
+<div class="reviews-grid">
+<div *ngFor="let review of reviews" class="review-card">
+  <div class="review-header">
+    <span>{{ review.userName }}</span>
+    <span class="review-rating">
+      <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+        <span [ngClass]="{'gold-star': i < review.rating, 'gray-star': i >= review.rating}">&#9733;</span>
+      </ng-container>
+    </span>
+  </div>
+
+  <div class="review-text">{{ review.reviewText }}</div>
+  <div class="review-date">{{ review.createdAt | date:'short' }}</div>
+
+  <div *ngIf="review.userName === currentUserName" class="review-actions">
+    <button (click)="goToUpdateReview(review.id)">Редагувати</button>
+   <button (click)="deleteReview(review.id, product.id)">Видали</button>
+
+
+  </div>
+</div>
+</div>
+
+
+
+<ng-template #noData>
+  <div class="no-data-message">
+    <p>Інформація про продукт відсутня.</p>
+    <button class="back-button" (click)="GoToDashboard()">Повернутись на головну</button>
+  </div>
+</ng-template>
