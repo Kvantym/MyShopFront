@@ -1,0 +1,135 @@
+.update-review-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+
+  .review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    textarea {
+      resize: none;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+
+      &:focus {
+        border-color: #007bff;
+      }
+    }
+
+    .star-rating {
+      font-size: 1.5rem;
+      display: flex;
+      gap: 5px;
+
+      .star {
+        cursor: pointer;
+        color: #ccc;
+        transition: color 0.2s;
+
+        &.filled {
+          color: gold;
+        }
+
+        &:hover {
+          color: gold;
+        }
+      }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: flex-end;
+
+      button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+        transition: background-color 0.2s;
+
+        &:disabled {
+          background-color: #aaa;
+          cursor: not-allowed;
+        }
+
+        &:hover:not(:disabled) {
+          background-color: #0056b3;
+        }
+      }
+    }
+  }
+
+  .error-message {
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+  }
+}
+/* updateReview.scss */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Кнопка збереження */
+.buttons button:first-child {
+  background-color: #4caf50;
+  color: white;
+}
+
+.buttons button:first-child:disabled {
+  background-color: #a5d6a7;
+  cursor: not-allowed;
+}
+
+.buttons button:first-child:hover:not(:disabled) {
+  background-color: #43a047;
+  transform: scale(1.02);
+}
+
+/* Кнопка скасування */
+.buttons button:last-child {
+  background-color: #f44336;
+  color: white;
+}
+
+.buttons button:last-child:hover {
+  background-color: #e53935;
+  transform: scale(1.02);
+}

@@ -1,0 +1,29 @@
+<div class="dashboard-topbar">
+<a (click)="goToDashboard()" class="nav-link">На головну</a>
+
+  <div
+    class="user-actions"
+    (click)="toggleDropdown()"
+    tabindex="0"
+    (blur)="closeDropdown()"
+    role="button"
+    aria-haspopup="true"
+    [attr.aria-expanded]="dropdownOpen.toString()"
+  >
+    <span class="username">{{ username || 'користувач' }}</span>
+    <div class="dropdown" [class.show]="dropdownOpen">
+      <button (click)="logout()">Вийти</button>
+      <div *ngIf="userRole === 'SELLER'" class="seller-actions">
+        <button (click)="goToAddShopPage()">Створити магазин</button>
+        <button (click)="goToShopsUserPage()">Мої магазини</button>
+        <button (click)="goToCart()">Корзина</button>
+      </div>
+      <div *ngIf="userRole === 'CUSTOMER'" class="customer-actions">
+         <button (click)="goToCart()">Корзина</button>
+        <button (click)="goToOrdersUser()">Переглянути замовлення</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

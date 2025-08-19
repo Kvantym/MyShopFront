@@ -1,0 +1,149 @@
+/* Контейнер магазинів */
+.shops-container {
+  max-width: 90%;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f5f7fa;
+  border-radius: 20px;
+}
+
+/* Повідомлення */
+.success-message, .error-message, .empty-message {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.success-message { background: #e6ffed; color: #2f7a3e; }
+.error-message { background: #ffe6e6; color: #a12a2a; }
+.empty-message { background: #f0f0f0; color: #555; font-style: italic; text-align: center; }
+
+/* Кількість магазинів */
+.shops-count {
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Сітка магазинів */
+.shop-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Картка магазину */
+.shop-item {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.shop-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.shop-name { margin-top: 0; font-size: 18px; font-weight: 700; color: #2c3e50; }
+.shop-description { font-size: 14px; color: #7f8c8d; margin-bottom: 15px; }
+
+/* Кнопки дій */
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Базові стилі кнопок */
+.btn, .shop-order-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Hover ефекти */
+.btn:hover, .shop-order-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Конкретні кнопки */
+.edit-btn { background: #3498db; }
+.edit-btn:hover { background: #2980b9; }
+
+.delete-btn { background: #e74c3c; }
+.delete-btn:hover { background: #c0392b; }
+
+.add-product-btn { background: #2ecc71; }
+.add-product-btn:hover { background: #27ae60; }
+
+.view-products-btn { background: #1abc9c; }
+.view-products-btn:hover { background: #16a085; }
+
+.shop-order-btn {
+  background: linear-gradient(135deg, #8e44ad, #9b59b6);
+  padding: 8px 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  max-width: 90%;
+  white-space: normal;
+  text-align: center;
+}
+
+
+/* Додаємо hover ефект */
+.shop-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+}
+
+/* Опціонально можна вставити іконку через pseudo-element */
+.shop-order-btn::before {
+  content: '🛒'; /* іконка кошика */
+  font-size: 16px;
+}
+
+/* Кнопка оновлення списку */
+#refreshBtn {
+  margin-top: 30px;
+  padding: 12px 20px;
+  background: #f39c12;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+#refreshBtn:hover {
+  background: #d35400;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}

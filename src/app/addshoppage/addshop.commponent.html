@@ -1,0 +1,38 @@
+<div class="addshop-container">
+
+  <h2>Додати магазин</h2>
+
+
+ <div *ngIf="successMessage" class="success-message">
+  {{ successMessage }}
+</div>
+
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <form (ngSubmit)="addShop(shopForm)" #shopForm="ngForm">
+    <label for="name">Назва магазину</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      [(ngModel)]="shop.name"
+      placeholder="Введіть назву магазину"
+      required
+    />
+
+    <label for="description">Опис магазину</label>
+    <textarea
+      id="description"
+      name="description"
+      [(ngModel)]="shop.description"
+      placeholder="Введіть опис магазину"
+      rows="4"
+      required
+    ></textarea>
+
+    <button type="submit" [disabled]="shopForm.invalid">Додати</button>
+  </form>
+</div>

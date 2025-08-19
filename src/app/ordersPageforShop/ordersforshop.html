@@ -1,0 +1,43 @@
+<div class="orders-container">
+  <h2>Замовлення магазину</h2>
+
+  <div *ngIf="isLoading">Завантаження...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !errorMessage && orders?.length === 0">
+    Замовлень немає.
+  </div>
+
+  <div *ngIf="orders.length > 0">
+    <div *ngFor="let order of orders" class="order-card">
+      <h3>Замовлення: {{ order.orderId }}</h3>
+
+      <label for="status-{{order.orderId}}">Статус замовлення:</label>
+      <select id="status-{{order.orderId}}" [(ngModel)]="order.status"
+              (change)="updateOrderStatus(order.orderId, order.status)">
+        <option *ngFor="let key of statusKeys" [value]="key">{{ statusMap[key] }}</option>
+      </select>
+
+      <p>Загальна сума: {{ order.totalPrice | number:'1.2-2' }} грн</p>
+
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Назва продукту</th>
+            <th>Ціна за одиницю</th>
+            <th>Кількість</th>
+            <th>Сума</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.unitPrice | number:'1.2-2' }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.totalPrice | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

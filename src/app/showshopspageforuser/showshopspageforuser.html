@@ -1,0 +1,39 @@
+<div class="shops-container">
+
+  <!-- Повідомлення успіху -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <!-- Повідомлення, якщо немає магазинів і не завантажуємо -->
+  <div *ngIf="shopsList.length === 0 && !isLoading" class="empty-message">
+    Магазини відсутні
+  </div>
+
+  <!-- Повідомлення помилки -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Кількість магазинів -->
+  <h3 class="shops-count">Кількість магазинів: {{ shopsList.length }}</h3>
+
+  <ul #shopGrid *ngIf="shopsList.length > 0" class="shop-list">
+    <li *ngFor="let shop of shopsList" class="shop-item">
+      <h3 class="shop-name">Назва магазину: {{ shop.name }}</h3>
+      <p class="shop-description">Опис магазину: {{ shop.description }}</p>
+
+    <div class="shop-actions">
+      <button class="btn edit-btn" (click)="updateShop(shop.id)">Редагувати</button>
+      <button class="btn delete-btn" (click)="deleteShop(shop.id)">Видалити</button>
+      <button class="btn add-product-btn" (click)="addProduct(shop.id)">Додати продукт</button>
+      <button class="btn view-products-btn" (click)="viewProducts(shop.id)">Переглянути продукти</button>
+   <button class="shop-order-btn" (click)="goToOrders(shop.id)">
+  Переглянути замовлення магазину
+</button>
+    </div>
+
+    </li>
+  </ul>
+<button *ngIf="isRefreshBtnVisible" #refreshBtn (click)="loadShops()">Показати всі магазини</button>
+</div>

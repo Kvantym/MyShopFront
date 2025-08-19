@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="tabs">
+    <div class="tab" [class.active]="activeTab === 'login'" (click)="setTab('login')">Логін</div>
+    <div class="tab" [class.active]="activeTab === 'registerCustomer'" (click)="setTab('registerCustomer')">Реєстрація покупця</div>
+    <div class="tab" [class.active]="activeTab === 'registerSeller'" (click)="setTab('registerSeller')">Реєстрація продавця</div>
+  </div>
+
+  <form *ngIf="activeTab === 'login'" (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+    <h2>Логін</h2>
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" name="email" [(ngModel)]="loginData.email" required />
+
+    <label for="loginPassword">Пароль</label>
+    <input id="loginPassword" type="password" name="password" [(ngModel)]="loginData.password" required />
+
+    <button type="submit" [disabled]="loginForm.invalid">Увійти</button>
+  </form>
+
+  <form *ngIf="activeTab === 'registerCustomer'" (ngSubmit)="registerCustomer()" #customerForm="ngForm" novalidate>
+    <h2>Реєстрація покупця</h2>
+    <label for="customerName">Ім'я</label>
+    <input id="customerName" type="text" name="name" [(ngModel)]="customerData.name" required />
+
+    <label for="customerEmail">Email</label>
+    <input id="customerEmail" type="email" name="email" [(ngModel)]="customerData.email" required />
+
+    <label for="customerPassword">Пароль</label>
+    <input id="customerPassword" type="password" name="password" [(ngModel)]="customerData.password" required />
+
+    <button type="submit" [disabled]="customerForm.invalid">Зареєструватися</button>
+  </form>
+
+  <form *ngIf="activeTab === 'registerSeller'" (ngSubmit)="registerSeller()" #sellerForm="ngForm" novalidate>
+    <h2>Реєстрація продавця</h2>
+    <label for="sellerName">Ім'я</label>
+    <input id="sellerName" type="text" name="name" [(ngModel)]="sellerData.name" required />
+
+    <label for="sellerEmail">Email</label>
+    <input id="sellerEmail" type="email" name="email" [(ngModel)]="sellerData.email" required />
+
+    <label for="sellerPassword">Пароль</label>
+    <input id="sellerPassword" type="password" name="password" [(ngModel)]="sellerData.password" required />
+
+    <button type="submit" [disabled]="sellerForm.invalid">Зареєструватися</button>
+  </form>
+
+  <p class="message">{{ message }}</p>
+</div>

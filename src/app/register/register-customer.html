@@ -1,0 +1,9 @@
+<div class="registerCustomer-form">
+  <h2>Реєстрація покупця</h2>
+  <form (ngSubmit)="registerCustomer()" #registerForm="ngForm">
+    <input [(ngModel)]="user.username" name="username" placeholder="Логін" required />
+    <input [(ngModel)]="user.email" name="email" type="email" placeholder="Email" required />
+    <input [(ngModel)]="user.password" name="password" type="password" placeholder="Пароль" required />
+    <button type="submit">Зареєструватись</button>
+  </form>
+</div>

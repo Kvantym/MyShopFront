@@ -1,0 +1,13 @@
+<div>
+  <h2>Login</h2>
+  <input [(ngModel)]="username" placeholder="Логін" />
+  <input [(ngModel)]="password" placeholder="Пароль" type="password" />
+  <button (click)="login()">Увійти</button>
+
+  <div *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</div>
+
+  <div style="margin-top: 15px;">
+    <button (click)="registerCustomer()">Зареєструватись як покупець</button>
+  <button (click)="registerSeller()">Зареєструватись як продавець</button>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+
+
+<section class="products-section">
+  <h2 class="section-title">Доступні продукти</h2>
+
+  <!-- Поле пошуку -->
+  <div class="search-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      (ngModelChange)="searchProductByName($event)"
+      placeholder="Введіть назву продукту"
+      aria-label="Пошук продукту"
+      autocomplete="off"
+    />
+  </div>
+
+  <!-- Повідомлення, якщо немає товарів -->
+  <div *ngIf="searchProductList.length === 0" class="no-products">
+    <span class="icon-empty">📦</span>
+    <p>Немає доступних продуктів</p>
+  </div>
+
+  <!-- Сітка продуктів -->
+  <ul *ngIf="searchProductList.length > 0" class="product-grid" role="list">
+    <li
+      *ngFor="let product of searchProductList"
+      class="product-card"
+        (click)="showInformationForProduct(product.id)"
+      role="listitem"
+      tabindex="0"
+    >
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="product-category">
+        Категорія: <span>{{ product.category }}</span>
+      </p>
+      <p class="product-description">{{ product.description }}</p>
+      <p class="product-shop">Магазин: {{ product.shopName }}</p>
+
+      <div class="product-details">
+        <span class="product-price"
+          >Ціна: {{ product.price | currency : 'UAH' : 'symbol' }}</span
+        >
+        <span class="product-quantity">Кількість: {{ product.quantity }}</span>
+      </div>
+
+    </li>
+  </ul>
+</section>
